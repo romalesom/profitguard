@@ -1,0 +1,32 @@
+.input-data-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.form-group input[type="text"]:not(.input-wrapper input) {
+  padding: 0.9rem 1rem;
+  border: 2px solid #dfe6e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #fff;
+  width: 100%;
+}
+
+.form-group input[type="text"]:not(.input-wrapper input):focus {
+  outline: none;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.form-group input[type="text"].required-field:not(.input-wrapper input) {
+  border-color: #fab1a0;
+  background: #fff5f5;
+}
+
+.unit {
+  position: absolute;
+  right: 1rem;
+  color: #636e72;
+  font-weight: 600;
+  pointer-events: none;
+}
