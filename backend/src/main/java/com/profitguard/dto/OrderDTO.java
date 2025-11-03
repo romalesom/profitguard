@@ -14,6 +14,10 @@ public class OrderDTO {
     @Schema(description = "Unique identifier", example = "1", accessMode = Schema.AccessMode.READ_ONLY)
     private Long id;
 
+    @NotNull(message = "Customer ID is required")
+    @Schema(description = "Customer/Tenant identifier", example = "1", required = true)
+    private Long customerId;
+
     @NotBlank(message = "Order name is required")
     @Schema(description = "Order name", example = "Project Alpha", required = true)
     private String name;

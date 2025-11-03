@@ -1,9 +1,17 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import auth from '../services/auth'
 import './InputData.css'
 
 function InputData() {
   const navigate = useNavigate()
+
+  // Check if user is logged in
+  useEffect(() => {
+    if (!auth.isLoggedIn()) {
+      navigate('/')
+    }
+  }, [navigate])
 
   const [formData, setFormData] = useState({
     name: '',

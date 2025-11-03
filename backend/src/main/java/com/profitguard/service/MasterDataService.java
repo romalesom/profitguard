@@ -20,17 +20,25 @@ public class MasterDataService {
                 .orElse(null);
     }
 
+    @Transactional(readOnly = true)
+    public MasterDataDTO getLatestMasterDataByCustomer(Long customerId) {
+        return masterDataRepository.findLatestByCustomerId(customerId)
+                .map(this::toDTO)
+                .orElse(null);
+    }
+
     @Transactional
     public MasterDataDTO saveMasterData(MasterDataDTO dto) {
         MasterData masterData = toEntity(dto);
+        masterData.setCustomerId(dto.getCustomerId());
         MasterData saved = masterDataRepository.save(masterData);
         return toDTO(saved);
     }
 
     @Transactional
     public MasterDataDTO updateMasterData(MasterDataDTO dto) {
-        MasterData masterData = masterDataRepository.findLatest()
-                .orElseThrow(() -> new RuntimeException("No master data found"));
+        MasterData masterData = masterDataRepository.findLatestByCustomerId(dto.getCustomerId())
+                .orElseThrow(() -> new RuntimeException("No master data found for customer: " + dto.getCustomerId()));
 
         updateEntityFromDTO(masterData, dto);
         MasterData updated = masterDataRepository.save(masterData);
@@ -40,6 +48,7 @@ public class MasterDataService {
     private MasterDataDTO toDTO(MasterData entity) {
         MasterDataDTO dto = new MasterDataDTO();
         dto.setId(entity.getId());
+        dto.setCustomerId(entity.getCustomerId());
         dto.setRevenue(entity.getRevenue());
         dto.setMaterialCosts(entity.getMaterialCosts());
         dto.setPersonnelCostsProduction(entity.getPersonnelCostsProduction());
@@ -69,6 +78,7 @@ public class MasterDataService {
     }
 
     private void updateEntityFromDTO(MasterData entity, MasterDataDTO dto) {
+        entity.setCustomerId(dto.getCustomerId());
         entity.setRevenue(dto.getRevenue());
         entity.setMaterialCosts(dto.getMaterialCosts());
         entity.setPersonnelCostsProduction(dto.getPersonnelCostsProduction());

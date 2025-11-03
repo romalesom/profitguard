@@ -19,6 +19,9 @@ public class Order {
     private Long id;
 
     @Column(nullable = false)
+    private Long customerId;
+
+    @Column(nullable = false)
     private String name;
 
     @Embedded

@@ -34,18 +34,34 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    public List<OrderDTO> getAllOrdersByCustomer(Long customerId) {
+        return orderRepository.findByCustomerIdOrderByCreatedAtDesc(customerId)
+                .stream()
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
     public OrderDTO getOrderById(Long id) {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Order not found with id: " + id));
         return toDTO(order);
     }
 
+    @Transactional(readOnly = true)
+    public OrderDTO getOrderByIdAndCustomer(Long id, Long customerId) {
+        Order order = orderRepository.findByIdAndCustomerId(id, customerId)
+                .orElseThrow(() -> new RuntimeException("Order not found with id: " + id + " for customer: " + customerId));
+        return toDTO(order);
+    }
+
     @Transactional
     public OrderDTO createOrder(OrderDTO dto) {
-        MasterData masterData = masterDataRepository.findLatest()
-                .orElseThrow(() -> new RuntimeException("No master data found. Please create master data first."));
+        MasterData masterData = masterDataRepository.findLatestByCustomerId(dto.getCustomerId())
+                .orElseThrow(() -> new RuntimeException("No master data found for customer: " + dto.getCustomerId() + ". Please create master data first."));
 
         Order order = new Order();
+        order.setCustomerId(dto.getCustomerId());
         order.setName(dto.getName());
         order.setInputData(toInputDataEntity(dto.getInputData()));
         order.setMasterData(masterData);
@@ -82,6 +98,13 @@ public class OrderService {
         orderRepository.deleteById(id);
     }
 
+    @Transactional
+    public void deleteOrderForCustomer(Long id, Long customerId) {
+        Order order = orderRepository.findByIdAndCustomerId(id, customerId)
+                .orElseThrow(() -> new RuntimeException("Order not found with id: " + id + " for customer: " + customerId));
+        orderRepository.deleteById(order.getId());
+    }
+
     private OrderResult calculateResults(OrderInputDataDTO inputData) {
         // Dummy calculation: Sum for LQ1, Average for LQ2
         BigDecimal hoursRequired = inputData.getHoursRequired() != null ? inputData.getHoursRequired() : BigDecimal.ZERO;
@@ -113,6 +136,7 @@ public class OrderService {
     private OrderDTO toDTO(Order entity) {
         OrderDTO dto = new OrderDTO();
         dto.setId(entity.getId());
+        dto.setCustomerId(entity.getCustomerId());
         dto.setName(entity.getName());
         dto.setInputData(toInputDataDTO(entity.getInputData()));
         dto.setResults(toResultDTO(entity.getResults()));

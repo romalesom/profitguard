@@ -23,8 +23,8 @@ public class MasterDataController {
     private final MasterDataService masterDataService;
 
     @Operation(
-        summary = "Get latest master data",
-        description = "Retrieves the most recently updated master data entry"
+        summary = "Get latest master data for customer",
+        description = "Retrieves the most recently updated master data entry for a specific customer"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -38,8 +38,11 @@ public class MasterDataController {
         )
     })
     @GetMapping
-    public ResponseEntity<MasterDataDTO> getLatestMasterData() {
-        MasterDataDTO masterData = masterDataService.getLatestMasterData();
+    public ResponseEntity<MasterDataDTO> getLatestMasterData(
+        @io.swagger.v3.oas.annotations.Parameter(description = "Customer ID", required = true)
+        @RequestParam Long customerId
+    ) {
+        MasterDataDTO masterData = masterDataService.getLatestMasterDataByCustomer(customerId);
         if (masterData == null) {
             return ResponseEntity.noContent().build();
         }

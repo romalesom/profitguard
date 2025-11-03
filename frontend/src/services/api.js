@@ -1,4 +1,5 @@
 import config from '../config';
+import auth from './auth';
 
 const API_BASE_URL = `${config.apiBaseUrl}/api`;
 
@@ -28,38 +29,71 @@ async function apiCall(endpoint, options = {}) {
   return null;
 }
 
+// Helper to get customerId from auth
+function getCustomerId() {
+  const customerId = auth.getCustomerId();
+  if (!customerId) {
+    throw new Error('Not logged in. Please login first.');
+  }
+  return customerId;
+}
+
 // Master Data API
 export const masterDataApi = {
-  getLatest: () => apiCall('/masterdata'),
+  getLatest: () => {
+    const customerId = getCustomerId();
+    return apiCall(`/masterdata?customerId=${customerId}`);
+  },
 
-  create: (data) => apiCall('/masterdata', {
-    method: 'POST',
-    body: JSON.stringify(data),
-  }),
+  create: (data) => {
+    const customerId = getCustomerId();
+    return apiCall('/masterdata', {
+      method: 'POST',
+      body: JSON.stringify({ ...data, customerId }),
+    });
+  },
 
-  update: (data) => apiCall('/masterdata', {
-    method: 'PUT',
-    body: JSON.stringify(data),
-  }),
+  update: (data) => {
+    const customerId = getCustomerId();
+    return apiCall('/masterdata', {
+      method: 'PUT',
+      body: JSON.stringify({ ...data, customerId }),
+    });
+  },
 };
 
 // Orders API
 export const ordersApi = {
-  getAll: () => apiCall('/orders'),
+  getAll: () => {
+    const customerId = getCustomerId();
+    return apiCall(`/orders?customerId=${customerId}`);
+  },
 
-  getById: (id) => apiCall(`/orders/${id}`),
+  getById: (id) => {
+    const customerId = getCustomerId();
+    return apiCall(`/orders/${id}?customerId=${customerId}`);
+  },
 
-  create: (data) => apiCall('/orders', {
-    method: 'POST',
-    body: JSON.stringify(data),
-  }),
+  create: (data) => {
+    const customerId = getCustomerId();
+    return apiCall('/orders', {
+      method: 'POST',
+      body: JSON.stringify({ ...data, customerId }),
+    });
+  },
 
-  update: (id, data) => apiCall(`/orders/${id}`, {
-    method: 'PUT',
-    body: JSON.stringify(data),
-  }),
+  update: (id, data) => {
+    const customerId = getCustomerId();
+    return apiCall(`/orders/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ ...data, customerId }),
+    });
+  },
 
-  delete: (id) => apiCall(`/orders/${id}`, {
-    method: 'DELETE',
-  }),
+  delete: (id) => {
+    const customerId = getCustomerId();
+    return apiCall(`/orders/${id}?customerId=${customerId}`, {
+      method: 'DELETE',
+    });
+  },
 };

@@ -1,10 +1,18 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { masterDataApi } from '../services/api'
+import auth from '../services/auth'
 import './Masterdata.css'
 
 function Masterdata() {
   const navigate = useNavigate()
+
+  // Check if user is logged in
+  useEffect(() => {
+    if (!auth.isLoggedIn()) {
+      navigate('/')
+    }
+  }, [navigate])
 
   const [formData, setFormData] = useState({
     revenue: '',

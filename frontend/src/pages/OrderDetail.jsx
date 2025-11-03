@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { ordersApi } from '../services/api'
+import auth from '../services/auth'
 import './OrderDetail.css'
 
 function OrderDetail() {
@@ -10,8 +11,13 @@ function OrderDetail() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
+    // Check if user is logged in
+    if (!auth.isLoggedIn()) {
+      navigate('/')
+      return
+    }
     loadOrder()
-  }, [id])
+  }, [id, navigate])
 
   const loadOrder = async () => {
     try {

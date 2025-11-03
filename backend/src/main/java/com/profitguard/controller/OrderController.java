@@ -26,8 +26,8 @@ public class OrderController {
     private final OrderService orderService;
 
     @Operation(
-        summary = "Get all orders",
-        description = "Retrieves a list of all orders sorted by creation date (newest first)"
+        summary = "Get all orders for customer",
+        description = "Retrieves a list of all orders for a specific customer sorted by creation date (newest first)"
     )
     @ApiResponse(
         responseCode = "200",
@@ -35,14 +35,17 @@ public class OrderController {
         content = @Content(schema = @Schema(implementation = OrderDTO.class))
     )
     @GetMapping
-    public ResponseEntity<List<OrderDTO>> getAllOrders() {
-        List<OrderDTO> orders = orderService.getAllOrders();
+    public ResponseEntity<List<OrderDTO>> getAllOrders(
+        @Parameter(description = "Customer ID", required = true)
+        @RequestParam Long customerId
+    ) {
+        List<OrderDTO> orders = orderService.getAllOrdersByCustomer(customerId);
         return ResponseEntity.ok(orders);
     }
 
     @Operation(
-        summary = "Get order by ID",
-        description = "Retrieves a specific order by its unique identifier"
+        summary = "Get order by ID for customer",
+        description = "Retrieves a specific order by its unique identifier for a given customer"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -58,9 +61,11 @@ public class OrderController {
     @GetMapping("/{id}")
     public ResponseEntity<OrderDTO> getOrderById(
         @Parameter(description = "Order ID", required = true)
-        @PathVariable Long id
+        @PathVariable Long id,
+        @Parameter(description = "Customer ID", required = true)
+        @RequestParam Long customerId
     ) {
-        OrderDTO order = orderService.getOrderById(id);
+        OrderDTO order = orderService.getOrderByIdAndCustomer(id, customerId);
         return ResponseEntity.ok(order);
     }
 
@@ -115,8 +120,8 @@ public class OrderController {
     }
 
     @Operation(
-        summary = "Delete order",
-        description = "Permanently deletes an order from the system"
+        summary = "Delete order for customer",
+        description = "Permanently deletes an order from the system for a specific customer"
     )
     @ApiResponses(value = {
         @ApiResponse(
@@ -131,9 +136,11 @@ public class OrderController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOrder(
         @Parameter(description = "Order ID", required = true)
-        @PathVariable Long id
+        @PathVariable Long id,
+        @Parameter(description = "Customer ID", required = true)
+        @RequestParam Long customerId
     ) {
-        orderService.deleteOrder(id);
+        orderService.deleteOrderForCustomer(id, customerId);
         return ResponseEntity.noContent().build();
     }
 }

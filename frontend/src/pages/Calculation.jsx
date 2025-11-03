@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ordersApi } from '../services/api'
+import auth from '../services/auth'
 import './Calculation.css'
 
 function Calculation() {
@@ -10,6 +11,12 @@ function Calculation() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
+    // Check if user is logged in
+    if (!auth.isLoggedIn()) {
+      navigate('/')
+      return
+    }
+
     const savedInputData = sessionStorage.getItem('orderInputData')
 
     if (!savedInputData) {

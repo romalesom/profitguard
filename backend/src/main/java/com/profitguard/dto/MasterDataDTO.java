@@ -13,6 +13,10 @@ public class MasterDataDTO {
     @Schema(description = "Unique identifier", example = "1", accessMode = Schema.AccessMode.READ_ONLY)
     private Long id;
 
+    @NotNull(message = "Customer ID is required")
+    @Schema(description = "Customer/Tenant identifier", example = "1", required = true)
+    private Long customerId;
+
     @NotNull(message = "Revenue is required")
     @Schema(description = "Total revenue", example = "500000.00", required = true)
     private BigDecimal revenue;

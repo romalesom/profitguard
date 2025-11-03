@@ -1,12 +1,77 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import auth from '../services/auth'
+import LoginModal from '../components/LoginModal'
 import './Home.css'
 
 function Home() {
   const navigate = useNavigate()
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [companyName, setCompanyName] = useState('')
+  const [showLoginModal, setShowLoginModal] = useState(false)
+
+  useEffect(() => {
+    const customer = auth.getCustomer()
+    if (customer) {
+      setIsLoggedIn(true)
+      setCompanyName(customer.companyName)
+    }
+
+    // Listen for auth changes
+    const handleAuthChange = () => {
+      const updatedCustomer = auth.getCustomer()
+      if (updatedCustomer) {
+        setIsLoggedIn(true)
+        setCompanyName(updatedCustomer.companyName)
+      } else {
+        setIsLoggedIn(false)
+        setCompanyName('')
+      }
+    }
+    window.addEventListener('auth-change', handleAuthChange)
+
+    return () => {
+      window.removeEventListener('auth-change', handleAuthChange)
+    }
+  }, [])
+
+  const handleLogin = async (companyName) => {
+    try {
+      const customer = await auth.loginOrRegister(companyName)
+      setIsLoggedIn(true)
+      setCompanyName(customer.companyName)
+    } catch (error) {
+      throw error
+    }
+  }
+
+  const handleLogout = () => {
+    auth.logout()
+    setIsLoggedIn(false)
+    setCompanyName('')
+  }
+
+  const handleStartClick = () => {
+    if (isLoggedIn) {
+      // Already logged in, proceed
+      return
+    }
+    // Not logged in, show login modal
+    setShowLoginModal(true)
+  }
 
   return (
     <div className="home">
       <div className="home-content">
+        {isLoggedIn && (
+          <div className="welcome-banner">
+            <p>Welcome back, <strong>{companyName}</strong>!</p>
+            <button className="btn-logout" onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
+        )}
+
         <h1>ProfitGuard</h1>
         <p className="subtitle">
           Your intelligent tool for precise price calculation and profitability analysis
@@ -34,10 +99,33 @@ function Home() {
 
         <button
           className="cta-button"
-          onClick={() => navigate('/masterdata')}
+          onClick={handleStartClick}
         >
-          Start Profitability Check
+          {isLoggedIn ? 'Manage Your Data' : 'Start Profitability Check'}
         </button>
+
+        {isLoggedIn && (
+          <div className="action-buttons">
+            <button
+              className="action-btn"
+              onClick={() => navigate('/masterdata')}
+            >
+              Master Data
+            </button>
+            <button
+              className="action-btn"
+              onClick={() => navigate('/inputdata')}
+            >
+              Order Data
+            </button>
+            <button
+              className="action-btn"
+              onClick={() => navigate('/orders')}
+            >
+              View Orders
+            </button>
+          </div>
+        )}
 
         <div className="instructions">
           <h2>How it works</h2>
@@ -57,6 +145,12 @@ function Home() {
           </ol>
         </div>
       </div>
+
+      <LoginModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+        onLogin={handleLogin}
+      />
     </div>
   )
 }

@@ -1,7 +1,29 @@
 -- Mock Data for ProfitGuard Database
 
+-- Test Customer
+INSERT INTO customers (
+    company_name,
+    created_at,
+    updated_at
+) VALUES (
+    'Demo Company GmbH',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+INSERT INTO customers (
+    company_name,
+    created_at,
+    updated_at
+) VALUES (
+    'Profitguard',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
 -- Master Data
 INSERT INTO master_data (
+    customer_id,
     revenue,
     material_costs,
     personnel_costs_production,
@@ -24,6 +46,7 @@ INSERT INTO master_data (
     created_at,
     updated_at
 ) VALUES (
+    2,
     500000.00,
     150000.00,
     120000.00,
@@ -49,6 +72,7 @@ INSERT INTO master_data (
 
 -- Order 1: Website Redesign Project
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -61,6 +85,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    2,
     'Website Redesign Project',
     120.50,
     5000.00,
@@ -76,6 +101,7 @@ INSERT INTO orders (
 
 -- Order 2: Mobile App Development
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -88,6 +114,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    2,
     'Mobile App Development',
     200.00,
     8000.00,
@@ -103,6 +130,7 @@ INSERT INTO orders (
 
 -- Order 3: Logo Design
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -115,6 +143,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'Logo Design',
     25.00,
     500.00,
@@ -130,6 +159,7 @@ INSERT INTO orders (
 
 -- Order 4: ERP System Implementation
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -142,6 +172,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'ERP System Implementation',
     500.00,
     20000.00,
@@ -157,6 +188,7 @@ INSERT INTO orders (
 
 -- Order 5: IT Consulting Services
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -169,6 +201,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'IT Consulting Services',
     80.00,
     1000.00,
@@ -184,6 +217,7 @@ INSERT INTO orders (
 
 -- Order 6: E-Commerce Platform
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -196,6 +230,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'E-Commerce Platform',
     350.00,
     12000.00,
@@ -211,6 +246,7 @@ INSERT INTO orders (
 
 -- Order 7: Database Migration
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -223,6 +259,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'Database Migration',
     60.00,
     2000.00,
@@ -238,6 +275,7 @@ INSERT INTO orders (
 
 -- Order 8: Cloud Infrastructure Setup (Optimal profitability)
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -250,6 +288,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'Cloud Infrastructure Setup',
     150.00,
     3000.00,
@@ -265,6 +304,7 @@ INSERT INTO orders (
 
 -- Order 9: SEO Optimization (Low profitability)
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -277,6 +317,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'SEO Optimization',
     40.00,
     200.00,
@@ -292,6 +333,7 @@ INSERT INTO orders (
 
 -- Order 10: Security Audit
 INSERT INTO orders (
+    customer_id,
     name,
     hours_required,
     material_costs,
@@ -304,6 +346,7 @@ INSERT INTO orders (
     created_at,
     updated_at
 ) VALUES (
+    1,
     'Security Audit',
     100.00,
     500.00,

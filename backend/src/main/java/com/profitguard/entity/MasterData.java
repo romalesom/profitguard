@@ -20,6 +20,9 @@ public class MasterData {
     private Long id;
 
     @Column(nullable = false)
+    private Long customerId;
+
+    @Column(nullable = false)
     private BigDecimal revenue;
 
     @Column(nullable = false)
